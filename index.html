@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zomervakantie 2026</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:#fff;color:#1a1a1a;padding:16px;max-width:900px;margin:0 auto}
+:root{--bg:#fff;--bg2:#f5f4f0;--text:#1a1a1a;--text2:#6b6b6b;--border:rgba(0,0,0,0.12);--border2:rgba(0,0,0,0.22);--border3:rgba(0,0,0,0.35);--rad:8px;--rad2:12px}
+@media(prefers-color-scheme:dark){:root{--bg:#1c1c1c;--bg2:#2a2a2a;--text:#f0f0f0;--text2:#9a9a9a;--border:rgba(255,255,255,0.12);--border2:rgba(255,255,255,0.22);--border3:rgba(255,255,255,0.35)}body{background:#1c1c1c;color:#f0f0f0}}
+select{width:100%;padding:10px 12px;font-size:15px;border:0.5px solid var(--border2);border-radius:var(--rad);background:var(--bg);color:var(--text);margin-bottom:1.5rem;font-family:inherit}
+.btn{display:inline-block;padding:10px 20px;font-size:14px;font-weight:500;border:0.5px solid var(--border2);border-radius:var(--rad);background:var(--bg);color:var(--text);cursor:pointer;transition:background 0.15s;font-family:inherit}
+.btn:hover{background:var(--bg2)}
+.btn-green{background:#1D9E75;color:#E1F5EE;border-color:#0F6E56}
+.btn-green:hover{background:#0F6E56}
+.screen{display:none}.screen.active{display:block}
+.title{font-size:16px;font-weight:500;color:var(--text);margin-bottom:4px}
+.muted{font-size:13px;color:var(--text2);margin-bottom:1rem}
+.months-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:1.5rem}
+@media(max-width:560px){.months-row{grid-template-columns:1fr}}
+.month-title{font-size:14px;font-weight:500;color:var(--text);margin-bottom:8px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.day-hdr{font-size:10px;font-weight:500;color:var(--text2);text-align:center;padding:2px 0}
+.dc{aspect-ratio:1;border:0.5px solid var(--border);border-radius:var(--rad);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;background:var(--bg);gap:1px;position:relative;transition:border-color 0.1s}
+.dc:hover{border-color:var(--border3)}.dc.empty{background:transparent;border-color:transparent;cursor:default}
+.dc .dn{font-size:9px;color:var(--text2);line-height:1}.dc .dd{font-size:12px;font-weight:500;color:var(--text);line-height:1}.dc .cnt{font-size:9px;font-weight:500;line-height:1;color:var(--text2)}
+.dc.absent{background:#FAECE7;border-color:#F0997B}.dc.absent .dn,.dc.absent .dd{color:#993C1D}
+.dc.c1{background:#EAF3DE;border-color:#97C459}.dc.c1 .dn,.dc.c1 .dd,.dc.c1 .cnt{color:#3B6D11}
+.dc.c2{background:#d4ecc0;border-color:#639922}.dc.c2 .dn,.dc.c2 .dd,.dc.c2 .cnt{color:#3B6D11}
+.dc.c3{background:#FAEEDA;border-color:#EF9F27}.dc.c3 .dn,.dc.c3 .dd,.dc.c3 .cnt{color:#854F0B}
+.dc.c4{background:#f5d9a8;border-color:#BA7517}.dc.c4 .dn,.dc.c4 .dd,.dc.c4 .cnt{color:#854F0B}
+.dc.c5{background:#FAECE7;border-color:#F0997B}.dc.c5 .dn,.dc.c5 .dd,.dc.c5 .cnt{color:#993C1D}
+.dc.c6{background:#f5c4b3;border-color:#D85A30}.dc.c6 .dn,.dc.c6 .dd,.dc.c6 .cnt{color:#993C1D}
+.dc.c7p{background:#f09595;border-color:#E24B4A}.dc.c7p .dn,.dc.c7p .dd,.dc.c7p .cnt{color:#7f1f1f}
+@media(prefers-color-scheme:dark){
+  .dc.absent{background:#3a1a10;border-color:#D85A30}.dc.absent .dn,.dc.absent .dd{color:#F0997B}
+  .dc.c1{background:#1a2e10;border-color:#639922}.dc.c1 .dn,.dc.c1 .dd,.dc.c1 .cnt{color:#97C459}
+  .dc.c2{background:#1f3a10;border-color:#639922}.dc.c2 .dn,.dc.c2 .dd,.dc.c2 .cnt{color:#97C459}
+  .dc.c3{background:#2a1e00;border-color:#BA7517}.dc.c3 .dn,.dc.c3 .dd,.dc.c3 .cnt{color:#EF9F27}
+  .dc.c4{background:#331d00;border-color:#BA7517}.dc.c4 .dn,.dc.c4 .dd,.dc.c4 .cnt{color:#EF9F27}
+  .dc.c5{background:#3a1a10;border-color:#D85A30}.dc.c5 .dn,.dc.c5 .dd,.dc.c5 .cnt{color:#F0997B}
+  .dc.c6{background:#401510;border-color:#D85A30}.dc.c6 .dn,.dc.c6 .dd,.dc.c6 .cnt{color:#F0997B}
+  .dc.c7p{background:#4a1010;border-color:#E24B4A}.dc.c7p .dn,.dc.c7p .dd,.dc.c7p .cnt{color:#f09595}
+  .btn-green{background:#085041;color:#9FE1CB;border-color:#0F6E56}.btn-green:hover{background:#0F6E56}
+  .badge.done{background:#1a2e10;color:#97C459}
+  .best-block{background:#1a2e10;color:#97C459}
+}
+.tooltip{position:absolute;z-index:99;background:var(--bg);border:0.5px solid var(--border2);border-radius:var(--rad);padding:8px 10px;font-size:12px;color:var(--text);white-space:nowrap;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,0.1);display:none;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%)}
+.tooltip.show{display:block}.tooltip .t-date{font-weight:500;margin-bottom:4px}.tooltip .t-name{color:var(--text2);line-height:1.6}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--text2);margin-bottom:1rem;align-items:center}
+.leg-item{display:flex;align-items:center;gap:4px}.leg-box{width:12px;height:12px;border-radius:2px;border:0.5px solid transparent;flex-shrink:0}
+.status-bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1rem}
+.badge{font-size:12px;padding:3px 8px;border-radius:var(--rad);background:var(--bg2);color:var(--text2)}.badge.done{background:#EAF3DE;color:#3B6D11}
+.metric-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.5rem}
+@media(max-width:400px){.metric-row{grid-template-columns:repeat(2,1fr)}}
+.metric{background:var(--bg2);border-radius:var(--rad);padding:12px}.metric .ml{font-size:12px;color:var(--text2);margin-bottom:4px}.metric .mv{font-size:22px;font-weight:500;color:var(--text)}
+.best-block{background:#EAF3DE;border-radius:var(--rad);padding:10px 14px;font-size:13px;color:#3B6D11;margin-bottom:1.5rem;line-height:1.8}
+.toast{background:var(--bg2);border-radius:var(--rad);padding:10px 14px;font-size:13px;color:var(--text);margin-top:12px;display:none;border:0.5px solid var(--border)}
+.sync-bar{font-size:12px;color:var(--text2);margin-bottom:12px;min-height:16px;display:flex;align-items:center;gap:6px}
+.spinner{display:inline-block;width:12px;height:12px;border:2px solid var(--border);border-top-color:var(--text2);border-radius:50%;animation:spin 0.7s linear infinite;flex-shrink:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div style="padding:1rem 0">
+
+<div id="s-home" class="screen active">
+  <div class="title">Zomervakantie 2026</div>
+  <p class="muted">Selecteer je naam en vul je afwezigheid in</p>
+  <div class="sync-bar" id="sync-bar"></div>
+  <select id="name-sel"><option value="">-- Kies je naam --</option></select>
+  <div id="status-bar" class="status-bar"></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <button class="btn btn-green" onclick="goToCalendar()">Mijn afwezigheid invullen</button>
+    <button class="btn" onclick="goToOverview()">Bekijk groepsoverzicht</button>
+    <button class="btn" onclick="manualRefresh()">&#8635; Ververs</button>
+  </div>
+  <div id="home-toast" class="toast"></div>
+</div>
+
+<div id="s-cal" class="screen">
+  <button class="btn" style="margin-bottom:1rem;font-size:13px" onclick="goHome()">← Terug</button>
+  <div class="title" id="cal-name"></div>
+  <p class="muted">Klik op de dagen waarop je niet beschikbaar bent</p>
+  <div class="legend">
+    <div class="leg-item"><div class="leg-box" style="background:#FAECE7;border-color:#F0997B"></div><span style="color:#993C1D">Afwezig</span></div>
+    <div class="leg-item"><div class="leg-box" style="background:var(--bg);border-color:var(--border)"></div><span>Beschikbaar</span></div>
+  </div>
+  <div class="months-row">
+    <div><div class="month-title">Juli 2026</div><div id="cal-jul" class="cal-grid"></div></div>
+    <div><div class="month-title">Augustus 2026</div><div id="cal-aug" class="cal-grid"></div></div>
+  </div>
+  <button class="btn btn-green" style="margin-top:4px" onclick="savePerson()">Opslaan</button>
+  <div id="cal-toast" class="toast"></div>
+</div>
+
+<div id="s-overview" class="screen">
+  <button class="btn" style="margin-bottom:1rem;font-size:13px" onclick="goHome()">← Terug</button>
+  <div class="title">Groepsoverzicht</div>
+  <p class="muted">Beweeg je cursor over een dag om te zien wie er niet kan</p>
+  <div id="ov-metrics" class="metric-row"></div>
+  <div style="font-size:13px;font-weight:500;color:var(--text2);margin-bottom:8px">Beste periodes</div>
+  <div id="ov-best" class="best-block">Nog geen data beschikbaar</div>
+  <div class="legend">
+    <div class="leg-item"><div class="leg-box" style="background:#EAF3DE;border-color:#97C459"></div><span>1–2</span></div>
+    <div class="leg-item"><div class="leg-box" style="background:#FAEEDA;border-color:#EF9F27"></div><span>3–4</span></div>
+    <div class="leg-item"><div class="leg-box" style="background:#FAECE7;border-color:#F0997B"></div><span>5–6</span></div>
+    <div class="leg-item"><div class="leg-box" style="background:#f09595;border-color:#E24B4A"></div><span>7+</span></div>
+    <div class="leg-item"><div class="leg-box" style="background:var(--bg);border-color:var(--border)"></div><span>0 afwezig</span></div>
+  </div>
+  <div class="months-row">
+    <div><div class="month-title">Juli 2026</div><div id="ov-jul" class="cal-grid"></div></div>
+    <div><div class="month-title">Augustus 2026</div><div id="ov-aug" class="cal-grid"></div></div>
+  </div>
+</div>
+
+</div>
+<script>
+const SCRIPT_URL='https://script.google.com/macros/s/AKfycbwA4rKm1FMAYJFY7G_AX47DJWQEZshGj4okc3iDotho5aitfknXSXgOmnHukd8DLXtx/exec';
+const NAMES=['Stiller','Jasper Jr','Roy','Cooper','Vlees','Han Engel','Pier','Baal','Zakkie','Vien','Roch','Dorus','Rabbit Ruben','Pas'];
+const DAYS=['ma','di','wo','do','vr','za','zo'];
+let data={},currentPerson=null,currentAbsent={},pollInterval=null;
+
+const sel=document.getElementById('name-sel');
+NAMES.forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;sel.appendChild(o)});
+
+async function loadData(){
+  setSyncBar('laden');
+  try{
+    const r=await fetch(SCRIPT_URL);
+    const j=await r.json();
+    data=j||{};
+    setSyncBar('ok');
+  }catch(e){setSyncBar('fout');}
+  renderStatusBar();
+}
+
+async function pushData(name,days){
+  try{
+    await fetch(SCRIPT_URL,{
+      method:'POST',
+      mode:'no-cors',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({name,days})
+    });
+  }catch(e){}
+}
+
+function setSyncBar(state){
+  const el=document.getElementById('sync-bar');if(!el)return;
+  if(state==='laden'){el.innerHTML='<span class="spinner"></span><span>Data ophalen...</span>';}
+  else if(state==='ok'){const n=new Date();el.innerHTML=`<span>Laatste update: ${n.getHours()}:${String(n.getMinutes()).padStart(2,'0')}:${String(n.getSeconds()).padStart(2,'0')}</span>`;}
+  else{el.innerHTML='<span>Sync mislukt — probeer te verversen</span>';}
+}
+
+function showToast(id,msg){const t=document.getElementById(id);if(!t)return;t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2500);}
+function screen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+
+function startPolling(){
+  if(pollInterval)clearInterval(pollInterval);
+  pollInterval=setInterval(async()=>{
+    const a=document.querySelector('.screen.active');
+    if(!a)return;
+    if(a.id==='s-home'||a.id==='s-overview'){
+      await loadData();
+      if(a.id==='s-overview')renderOverview();
+    }
+  },15000);
+}
+
+async function goHome(){screen('s-home');await loadData();}
+async function manualRefresh(){await loadData();renderStatusBar();showToast('home-toast','Ververst!');}
+
+function renderStatusBar(){
+  document.getElementById('status-bar').innerHTML=NAMES.map(n=>`<span class="badge${data[n]!==undefined?' done':''}">${n}</span>`).join('');
+}
+
+function goToCalendar(){
+  const name=sel.value;
+  if(!name){showToast('home-toast','Selecteer eerst je naam.');return;}
+  currentPerson=name;currentAbsent={};
+  if(data[name])data[name].forEach(k=>currentAbsent[k]=true);
+  document.getElementById('cal-name').textContent=name;
+  buildPersonCal(2026,7,'cal-jul');
+  buildPersonCal(2026,8,'cal-aug');
+  screen('s-cal');
+}
+
+function buildPersonCal(year,month,id){
+  const el=document.getElementById(id);el.innerHTML='';
+  DAYS.forEach(d=>{const h=document.createElement('div');h.className='day-hdr';h.textContent=d;el.appendChild(h);});
+  const first=getFirstDay(year,month),total=getDays(year,month);
+  for(let i=0;i<first;i++){const e=document.createElement('div');e.className='dc empty';el.appendChild(e);}
+  for(let d=1;d<=total;d++){
+    const key=mk(year,month,d);
+    const dow=DAYS[(new Date(year,month-1,d).getDay()+6)%7];
+    const cell=document.createElement('div');
+    cell.className='dc'+(currentAbsent[key]?' absent':'');
+    cell.innerHTML=`<span class="dn">${dow}</span><span class="dd">${d}</span>`;
+    cell.onclick=()=>{if(currentAbsent[key]){delete currentAbsent[key];cell.classList.remove('absent');}else{currentAbsent[key]=true;cell.classList.add('absent');}};
+    el.appendChild(cell);
+  }
+}
+
+async function savePerson(){
+  const days=Object.keys(currentAbsent);
+  data[currentPerson]=days;
+  showToast('cal-toast','Opslaan...');
+  await pushData(currentPerson,days);
+  showToast('cal-toast','Opgeslagen voor '+currentPerson+'!');
+  setTimeout(()=>goHome(),1300);
+}
+
+function goToOverview(){renderOverview();screen('s-overview');}
+function absentNames(key){return NAMES.filter(n=>data[n]&&data[n].includes(key));}
+function cnt(key){return absentNames(key).length;}
+function cc(c){return c===0?'':c===1?'c1':c===2?'c2':c===3?'c3':c===4?'c4':c===5?'c5':c===6?'c6':'c7p';}
+
+function buildOverviewCal(year,month,id){
+  const el=document.getElementById(id);el.innerHTML='';
+  DAYS.forEach(d=>{const h=document.createElement('div');h.className='day-hdr';h.textContent=d;el.appendChild(h);});
+  const first=getFirstDay(year,month),total=getDays(year,month);
+  for(let i=0;i<first;i++){const e=document.createElement('div');e.className='dc empty';el.appendChild(e);}
+  for(let d=1;d<=total;d++){
+    const key=mk(year,month,d);
+    const dow=DAYS[(new Date(year,month-1,d).getDay()+6)%7];
+    const names=absentNames(key);const c=names.length;
+    const cell=document.createElement('div');
+    cell.className=`dc ${cc(c)}`;
+    cell.innerHTML=`<span class="dn">${dow}</span><span class="dd">${d}</span>${c>0?`<span class="cnt">${c}</span>`:''}`;
+    const tip=document.createElement('div');tip.className='tooltip';
+    tip.innerHTML=`<div class="t-date">${dow} ${d} ${month===7?'juli':'aug'}</div><div class="t-name">${c===0?'Iedereen beschikbaar':names.join('<br>')}</div>`;
+    cell.appendChild(tip);
+    cell.addEventListener('mouseenter',()=>tip.classList.add('show'));
+    cell.addEventListener('mouseleave',()=>tip.classList.remove('show'));
+    el.appendChild(cell);
+  }
+}
+
+function renderOverview(){
+  const all=[...allDays(2026,7),...allDays(2026,8)];
+  const filled=NAMES.filter(n=>data[n]!==undefined).length;
+  const counts=all.map(k=>cnt(k));
+  const maxC=counts.length?Math.max(...counts):0;
+  const total=counts.reduce((a,b)=>a+b,0);
+  document.getElementById('ov-metrics').innerHTML=`
+    <div class="metric"><div class="ml">Ingevuld</div><div class="mv">${filled}/${NAMES.length}</div></div>
+    <div class="metric"><div class="ml">Max afwezig (dag)</div><div class="mv">${maxC}</div></div>
+    <div class="metric"><div class="ml">Totaal afwezig-dagen</div><div class="mv">${total}</div></div>`;
+  const sorted=[...all].sort((a,b)=>cnt(a)-cnt(b));
+  const best=sorted.slice(0,6).map(k=>{
+    const[y,m,d]=k.split('-');const dow=DAYS[(new Date(+y,+m-1,+d).getDay()+6)%7];
+    return `${dow} ${parseInt(d)} ${m==='07'?'jul':'aug'} — ${cnt(k)} afwezig`;
+  });
+  document.getElementById('ov-best').innerHTML=best.length?best.join('<br>'):'Nog geen data';
+  buildOverviewCal(2026,7,'ov-jul');buildOverviewCal(2026,8,'ov-aug');
+}
+
+function mk(y,m,d){return y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0');}
+function getDays(y,m){return new Date(y,m,0).getDate();}
+function getFirstDay(y,m){let d=new Date(y,m-1,1).getDay();return d===0?6:d-1;}
+function allDays(y,m){const a=[];const n=getDays(y,m);for(let d=1;d<=n;d++)a.push(mk(y,m,d));return a;}
+
+loadData();startPolling();
+</script>
+</body>
+</html>
